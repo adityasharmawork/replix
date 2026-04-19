@@ -41,17 +41,18 @@
 // import { ConvexHttpClient } from "convex/browser";
 // import { api } from "../../../../convex/_generated/api";
 import Link from "next/link";
-import { BookOpen, Calendar, Code, Container, LucideChartColumnIncreasing, Menu, X } from "lucide-react";
+import { BookOpen, Calendar, Code, Container, LucideChartColumnIncreasing, Menu, Terminal, Play, X } from "lucide-react";
 import { SignedIn } from "@clerk/nextjs";
 import ThemeSelector from "./ThemeSelector";
-// import LanguageSelector from "./LanguageSelector";
 import LanguageSelector from "./LanguageSelector";
 import RunButton from "./RunButton";
 import HeaderProfileBtn from "./HeaderProfileBtn";
 import { RefObject, useState } from "react";
+import { useCodeEditorStore } from "@/store/useCodeEditorStore";
 
 function Header({ stdinRef }: { stdinRef: RefObject<HTMLTextAreaElement> }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { isInteractiveMode, setInteractiveMode } = useCodeEditorStore();
 
   return (
     <div className="relative z-30 p-2">
@@ -89,6 +90,34 @@ function Header({ stdinRef }: { stdinRef: RefObject<HTMLTextAreaElement> }) {
           </div>
 
           <SignedIn>
+            <button
+              onClick={() => setInteractiveMode(!isInteractiveMode)}
+              className={`relative group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg ring-1 transition-all text-xs font-medium ${
+                isInteractiveMode
+                  ? "bg-emerald-500/20 ring-emerald-500/50 text-emerald-400"
+                  : "bg-[#1e1e2e] ring-white/5 text-gray-400 hover:text-gray-300 hover:ring-gray-700/50"
+              }`}
+            >
+              {isInteractiveMode ? (
+                <>
+                  <Terminal className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Interactive</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Standard</span>
+                </>
+              )}
+              {/* Tooltip on hover */}
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-[10px] text-gray-300
+                bg-gray-900 rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none
+                transition-opacity duration-200 ring-1 ring-gray-700/50">
+                {isInteractiveMode
+                  ? "Interactive mode: Type input while program runs"
+                  : "Standard mode: Provide all input before running"}
+              </span>
+            </button>
             <RunButton stdinRef={stdinRef} />
           </SignedIn>
 
@@ -168,6 +197,20 @@ function Header({ stdinRef }: { stdinRef: RefObject<HTMLTextAreaElement> }) {
         {/* Mobile controls */}
         <div className="flex md:hidden items-center gap-2">
           <SignedIn>
+            <button
+              onClick={() => setInteractiveMode(!isInteractiveMode)}
+              className={`flex items-center gap-1 px-2 py-1.5 rounded-lg ring-1 transition-all text-xs font-medium ${
+                isInteractiveMode
+                  ? "bg-emerald-500/20 ring-emerald-500/50 text-emerald-400"
+                  : "bg-[#1e1e2e] ring-white/5 text-gray-400"
+              }`}
+            >
+              {isInteractiveMode ? (
+                <Terminal className="w-3.5 h-3.5" />
+              ) : (
+                <Play className="w-3.5 h-3.5" />
+              )}
+            </button>
             <RunButton stdinRef={stdinRef} />
           </SignedIn>
           

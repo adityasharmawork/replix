@@ -13,12 +13,12 @@ export interface Language {
   logoPath: string;
   monacoLanguage: string;
   defaultCode: string;
-  pistonRuntime: LanguageRuntime;
+  jdoodleRuntime: JDoodleRuntime;
 }
 
-export interface LanguageRuntime {
+export interface JDoodleRuntime {
   language: string;
-  version: string;
+  versionIndex: string;
 }
 
 export interface ExecuteCodeResponse {
@@ -40,7 +40,9 @@ export interface ExecutionResult {
 export interface CodeEditorState {
   language: string;
   output: string;
+  outputLines: string[];
   isRunning: boolean;
+  isInteractiveMode: boolean;
   error: string | null;
   theme: string;
   fontSize: number;
@@ -54,7 +56,10 @@ export interface CodeEditorState {
   setLanguage: (language: string) => void;
   setTheme: (theme: string) => void;
   setFontSize: (fontSize: number) => void;
+  setInteractiveMode: (mode: boolean) => void;
   runCode: (stdin: string) => Promise<void>;
+  sendInput: (input: string) => void;
+  stopExecution: () => void;
 }
 
 export interface Snippet {

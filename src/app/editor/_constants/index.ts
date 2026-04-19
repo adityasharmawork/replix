@@ -7,14 +7,11 @@ type LanguageConfig = Record<
     id: string;
     label: string;
     logoPath: string;
-    pistonRuntime: { language: string; version: string };
+    jdoodleRuntime: { language: string; versionIndex: string };
     monacoLanguage: string;
     defaultCode: string;
   }
 >;
-
-
-// https://emkc.org/api/v2/piston/runtimes
 
 
 
@@ -23,7 +20,7 @@ export const LANGUAGE_CONFIG: LanguageConfig = {
     id: "javascript",
     label: "JavaScript",
     logoPath: "/javascript.png",
-    pistonRuntime: { language: "javascript", version: "18.15.0" }, // api that we're gonna be using
+    jdoodleRuntime: { language: "nodejs", versionIndex: "4" },
     monacoLanguage: "javascript",
     //     defaultCode: `// JavaScript Playground
     // const numbers = [1, 2, 3, 4, 5];
@@ -55,7 +52,7 @@ console.log('Squared numbers:', squares);
     id: "typescript",
     label: "TypeScript",
     logoPath: "/typescript.png",
-    pistonRuntime: { language: "typescript", version: "5.0.3" },
+    jdoodleRuntime: { language: "typescript", versionIndex: "0" },
     monacoLanguage: "typescript",
     //     defaultCode: `// TypeScript Playground
     // interface NumberArray {
@@ -103,7 +100,7 @@ console.log('Squared numbers:', squares);
     id: "python",
     label: "Python",
     logoPath: "/python.png",
-    pistonRuntime: { language: "python", version: "3.10.0" },
+    jdoodleRuntime: { language: "python3", versionIndex: "5" },
     monacoLanguage: "python",
     //     defaultCode: `# Python Playground
     // numbers = [1, 2, 3, 4, 5]
@@ -136,7 +133,7 @@ print("Squared numbers:", squares)
     id: "java",
     label: "Java",
     logoPath: "/java.png",
-    pistonRuntime: { language: "java", version: "15.0.2" },
+    jdoodleRuntime: { language: "java", versionIndex: "5" },
     monacoLanguage: "java",
     //     defaultCode: `public class Main {
     //       public static void main(String[] args) {
@@ -195,7 +192,7 @@ public class Main {
     id: "go",
     label: "Go",
     logoPath: "/go.png",
-    pistonRuntime: { language: "go", version: "1.16.2" },
+    jdoodleRuntime: { language: "go", versionIndex: "5" },
     monacoLanguage: "go",
     //     defaultCode: `package main
 
@@ -257,7 +254,7 @@ func main() {
     id: "rust",
     label: "Rust",
     logoPath: "/rust.png",
-    pistonRuntime: { language: "rust", version: "1.68.2" },
+    jdoodleRuntime: { language: "rust", versionIndex: "5" },
     monacoLanguage: "rust",
     //     defaultCode: `fn main() {
     //     // Create vector
@@ -303,7 +300,7 @@ fn main() {
     id: "c",
     label: "C",
     logoPath: "/c.png",
-    pistonRuntime: { language: "c", version: "10.2.0" },
+    jdoodleRuntime: { language: "c", versionIndex: "6" },
     monacoLanguage: "c",
     defaultCode: `
 #include <stdio.h>
@@ -333,7 +330,7 @@ int main() {
     id: "cpp",
     label: "C++",
     logoPath: "/cpp.png",
-    pistonRuntime: { language: "cpp", version: "10.2.0" },
+    jdoodleRuntime: { language: "cpp", versionIndex: "6" },
     monacoLanguage: "cpp",
     //     defaultCode: `#include <iostream>
     // #include <vector>
@@ -397,7 +394,7 @@ int main() {
     id: "csharp",
     label: "C#",
     logoPath: "/csharp.png",
-    pistonRuntime: { language: "csharp.net", version: "5.0.201" },
+    jdoodleRuntime: { language: "csharp", versionIndex: "5" },
     monacoLanguage: "csharp",
     //     defaultCode: `using System;
     // using System.Linq;
@@ -446,7 +443,7 @@ class Program {
     id: "ruby",
     label: "Ruby",
     logoPath: "/ruby.png",
-    pistonRuntime: { language: "ruby", version: "3.0.1" },
+    jdoodleRuntime: { language: "ruby", versionIndex: "5" },
     monacoLanguage: "ruby",
     //     defaultCode: `# Create array
     // numbers = [1, 2, 3, 4, 5]
@@ -481,7 +478,7 @@ puts "Squared numbers: #{squares}"
     id: "swift",
     label: "Swift",
     logoPath: "/swift.png",
-    pistonRuntime: { language: "swift", version: "5.3.3" },
+    jdoodleRuntime: { language: "swift", versionIndex: "5" },
     monacoLanguage: "swift",
     //     defaultCode: `// Create array
     // let numbers = [1, 2, 3, 4, 5]
@@ -516,7 +513,7 @@ print("Squared numbers: \(squares)")
     id: "crystal",
     label: "Crystal",
     logoPath: "/crystal.png",
-    pistonRuntime: { language: "crystal", version: "0.36.1" },
+    jdoodleRuntime: { language: "crystal", versionIndex: "0" },
     monacoLanguage: "crystal",
     defaultCode: `
 puts "Welcome to Replix - Crystal!"
@@ -526,7 +523,7 @@ puts "Welcome to Replix - Crystal!"
     id: "dart",
     label: "Dart",
     logoPath: "/dart.png",
-    pistonRuntime: { language: "dart", version: "2.19.6" },
+    jdoodleRuntime: { language: "dart", versionIndex: "5" },
     monacoLanguage: "dart",
     defaultCode: `
 void main() {
@@ -538,7 +535,7 @@ void main() {
     id: "fsharp",
     label: "F#",
     logoPath: "/fsharp.png",
-    pistonRuntime: { language: "fsharp.net", version: "5.0.201" },
+    jdoodleRuntime: { language: "fsharp", versionIndex: "2" },
     monacoLanguage: "fsharp",
     defaultCode: `
 printfn "Welcome to Replix - F#!"
@@ -548,7 +545,7 @@ printfn "Welcome to Replix - F#!"
     id: "elixir",
     label: "Elixir",
     logoPath: "/elixir.png",
-    pistonRuntime: { language: "elixir", version: "1.11.3" },
+    jdoodleRuntime: { language: "elixir", versionIndex: "5" },
     monacoLanguage: "elixir",
     defaultCode: `
 IO.puts("Welcome to Replix - Elixir!")
@@ -558,7 +555,7 @@ IO.puts("Welcome to Replix - Elixir!")
     id: "fortran",
     label: "Fortran",
     logoPath: "/fortran.png",
-    pistonRuntime: { language: "fortran", version: "10.2.0" },
+    jdoodleRuntime: { language: "fortran", versionIndex: "5" },
     monacoLanguage: "plaintext",
     defaultCode: `
 program hello
@@ -570,7 +567,7 @@ end program hello
     id: "kotlin",
     label: "Kotlin",
     logoPath: "/kotlin.png",
-    pistonRuntime: { language: "kotlin", version: "1.8.20" },
+    jdoodleRuntime: { language: "kotlin", versionIndex: "4" },
     monacoLanguage: "kotlin",
     defaultCode: `
 fun main() {
@@ -582,7 +579,7 @@ fun main() {
     id: "ocaml",
     label: "OCaml",
     logoPath: "/ocaml.png",
-    pistonRuntime: { language: "ocaml", version: "4.12.0" },
+    jdoodleRuntime: { language: "ocaml", versionIndex: "3" },
     monacoLanguage: "ocaml",
     defaultCode: `
 print_endline "Welcome to Replix - OCaml!";;
@@ -592,7 +589,7 @@ print_endline "Welcome to Replix - OCaml!";;
     id: "php",
     label: "PHP",
     logoPath: "/php.png",
-    pistonRuntime: { language: "php", version: "8.2.3" },
+    jdoodleRuntime: { language: "php", versionIndex: "5" },
     monacoLanguage: "php",
     defaultCode: `<?php
 
@@ -603,7 +600,7 @@ echo "Welcome to Replix - PHP!\\n";
     id: "scala",
     label: "Scala",
     logoPath: "/scala.png",
-    pistonRuntime: { language: "scala", version: "3.2.2" },
+    jdoodleRuntime: { language: "scala", versionIndex: "5" },
     monacoLanguage: "scala",
     defaultCode: `
 object Default {
@@ -617,7 +614,7 @@ object Default {
     id: "sqlite3",
     label: "SQLite3",
     logoPath: "/sqlite3.png",
-    pistonRuntime: { language: "sqlite3", version: "3.36.0" },
+    jdoodleRuntime: { language: "sql", versionIndex: "5" },
     monacoLanguage: "sql",
     defaultCode: `
 CREATE TABLE test(id integer primary key, message text);
